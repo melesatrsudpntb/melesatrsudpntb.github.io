@@ -1,0 +1,1 @@
+import{o as e}from"./apps-script-rest-irO1wFJJ.js";export{e as patientCall};

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0756a3"><meta name="description" content="Pendaftaran dan pelacakan layanan pengantaran obat MELESAT RSUD Provinsi NTB.">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png"><link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <title>MELESAT Pasien • RSUD Provinsi NTB</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top"><img class="brand-logo" src="../assets/logo-rsud-ntb.webp" alt="Logo RSUD Provinsi NTB"><div><strong>MELESAT</strong><small>RSUD Provinsi NTB</small></div><span class="patient-tag">LAYANAN PASIEN</span></header>
+  <main class="wrap">
+    <section class="hero"><p class="eyebrow">LAYANAN PENGANTARAN OBAT</p><h1>Istirahat di Rumah,<br><em>Obat Kami Antar.</em></h1><img class="hero-mascot" src="../assets/maskot-melesat.png" alt="Maskot MELESAT"><p>Daftarkan layanan pengantaran obat atau pantau prosesnya dari rumah.</p></section>
+    <nav class="tabs"><button class="tab active" data-tab="register">Pendaftaran</button><button class="tab" data-tab="track">Lacak Pendaftaran</button></nav>
+    <section id="register" class="panel"><div class="panel-head"><h2>Data pendaftaran</h2><p>Masukkan identitas pasien dan alamat tujuan pengantaran.</p></div>
+      <form id="registration-form" autocomplete="off" class="patient-registration-form">
+        <div class="patient-form-grid">
+          <label class="patient-field">Nomor Rekam Medis<input name="rm" required maxlength="40" autocomplete="off" placeholder="Contoh: 00123456"></label>
+          <label class="patient-field">Nama Pasien<input name="name" required maxlength="120" autocomplete="name" placeholder="Nama lengkap sesuai rekam medis"></label>
+          <label class="patient-field">Nomor Telepon<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"><small>Nomor ini dapat berupa nomor telepon biasa; tidak wajib memiliki WhatsApp.</small></label>
+          <div class="patient-field patient-area-field">
+            <label for="area-search">Desa/Kelurahan</label>
+            <div class="patient-area-control">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="area-search" autocomplete="off" placeholder="Ketik desa, kecamatan, atau kabupaten..." aria-autocomplete="list" aria-controls="area-results" aria-expanded="false" required>
+              <button id="area-toggle" type="button" aria-label="Buka daftar desa dan kelurahan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <input type="hidden" name="areaKey" id="area-key">
+            <small>Ketik untuk mencari atau buka daftar wilayah aktif.</small>
+            <small role="status" id="area-load-status"></small>
+            <button type="button" id="area-retry" hidden>Coba lagi</button>
+            <div id="area-results" class="area-results hidden" role="listbox" aria-label="Hasil pencarian wilayah"></div>
+          </div>
+          <label class="patient-field">Alamat Lengkap<textarea name="address" required maxlength="500" rows="3" placeholder="Jalan, nomor rumah, lingkungan/dusun, RT/RW"></textarea></label>
+          <label class="patient-field">Catatan untuk Kurir (opsional)<textarea name="courierNote" maxlength="600" rows="3" placeholder="Contoh: gang samping masjid, pagar hijau"></textarea><small>Isi informasi tambahan untuk membantu Kurir menemukan lokasi dan melakukan serah terima.</small></label>
+        </div>
+        <div id="area-fee-card" class="patient-fee-card hidden" aria-live="polite">
+          <span class="patient-fee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M7 15h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div><small>BIAYA PENGANTARAN</small><strong id="area-fee">Pilih wilayah untuk melihat biaya pengantaran.</strong><p id="area-fee-note">Biaya pengantaran mengikuti ketentuan wilayah layanan.</p></div>
+        </div>
+        <div class="patient-form-footer">
+          <div class="notice"><strong>Perlu diketahui</strong><p>Pendaftaran belum otomatis disetujui. Farmasi akan memeriksa identitas, wilayah, alamat, dan ketentuan biaya layanan.</p></div>
+          <button class="primary" id="submit" type="submit">Kirim pendaftaran</button>
+        </div>
+      </form>
+    </section>
+    <section id="track" class="panel hidden"><div class="panel-head"><h2>Pelacakan pendaftaran</h2><p>Masukkan kode penerimaan 6 angka yang diberikan Farmasi. Kode ini juga digunakan Kurir saat obat diterima.</p></div><form id="track-form"><label>Kode penerimaan 6 angka<input id="tracking-token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="Contoh: 482731" required></label><button class="primary" type="submit">Periksa status</button></form><div id="tracking-result" class="tracking-result hidden"></div><button id="forget-token" class="link-button hidden" type="button">Tutup pelacakan dan hapus kode</button></section>
+    <footer>RSUD Provinsi NTB • Jika membutuhkan bantuan, silakan hubungi petugas Farmasi.</footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="../melesat-config.js"></script><script src="./app.js"></script>
+</body></html>

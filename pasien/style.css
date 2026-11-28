@@ -1,0 +1,74 @@
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#18324d;background:#f3f7fb;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.top{height:68px;background:#fff;display:flex;align-items:center;gap:11px;padding:0 max(20px,calc((100% - 760px)/2));box-shadow:0 2px 12px #1234}.top strong,.top small{display:block}.top strong{letter-spacing:1px;color:#0756a3}.top small{font-size:11px;color:#6a7e91}.patient-tag{margin-left:auto;color:#0756a3;background:#e9f3ff;border-radius:20px;padding:7px 11px;font-size:10px;font-weight:800;letter-spacing:.5px}.wrap{max-width:760px;margin:0 auto;padding:24px 18px 48px}.hero{padding:26px 25px;border-radius:20px;background:linear-gradient(125deg,#064b91,#0877c9);color:white;box-shadow:0 12px 30px #0756a326}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.2px;opacity:.8}.hero h1{font-size:clamp(26px,6vw,38px);margin:7px 0}.hero p:last-child{margin:0;line-height:1.6;color:#e5f2ff}.tabs{display:flex;gap:8px;margin:20px 0 12px}.tab{flex:1;border:1px solid #d4e0ec;border-radius:12px;padding:12px;background:#fff;color:#50677e;font-weight:700}.tab.active{background:#e8f3ff;border-color:#8cbce9;color:#0756a3}.panel{background:white;border:1px solid #e1e9f1;border-radius:18px;padding:22px;box-shadow:0 8px 24px #1a3c5b0b}.hidden{display:none!important}.panel-head h2{margin:0 0 7px;font-size:21px}.panel-head p{margin:0 0 20px;color:#687d91;font-size:13px;line-height:1.6}form{display:grid;gap:14px}label{display:grid;gap:7px;font-size:13px;font-weight:700;color:#304a63}input,textarea,select{width:100%;border:1px solid #cdd9e5;border-radius:10px;padding:12px 13px;font:inherit;font-size:14px;color:#17344f;background:#fff;outline:none}input:focus,textarea:focus,select:focus{border-color:#1674c5;box-shadow:0 0 0 3px #1674c51a}textarea{resize:vertical}label small{font-size:11px;font-weight:400;color:#71869a;line-height:1.5}.notice{background:#f0f7ff;border:1px solid #d9eafb;border-radius:12px;padding:13px 14px}.notice strong{font-size:13px;color:#0756a3}.notice p{font-size:12px;line-height:1.55;color:#5c7287;margin:5px 0 0}.primary{border:0;border-radius:11px;padding:14px 18px;background:#0756a3;color:#fff;font-weight:800;font-size:14px;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}.tracking-result{margin-top:16px;border-radius:12px;background:#f1f7fd;padding:16px;border:1px solid #dbeaf7}.tracking-result strong{display:block;font-size:17px;color:#0756a3}.tracking-result p{margin:7px 0 0;color:#63798e;font-size:12px}.link-button{border:0;background:none;color:#8b3d3d;padding:12px 0;cursor:pointer;font-size:12px}footer{text-align:center;color:#8393a2;font-size:11px;padding:22px 8px}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#18324d;color:white;padding:12px 16px;border-radius:12px;box-shadow:0 6px 20px #0002;max-width:calc(100% - 32px);font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.show{opacity:1}@media(max-width:520px){.wrap{padding:16px 12px 32px}.panel{padding:17px}.hero{padding:22px}.top{padding:0 14px}}
+
+.receipt-code{display:inline-block;color:#0756a3;background:#e3f1ff;border:1px dashed #7db2e5;border-radius:7px;padding:7px 12px;font-size:22px;letter-spacing:3px;margin-top:6px}
+.brand-logo{width:34px;height:34px;object-fit:contain;flex:0 0 auto}.fee-info{display:block;color:#075b36;background:#effaf4;border:1px solid #ccebd9;border-radius:9px;padding:9px 11px;font-size:12px;line-height:1.5;font-weight:600}.top{gap:9px}
+
+.tracking-current{padding:13px 14px;border:1px solid #cfe3f5;border-radius:11px;background:#f0f7fd}.tracking-current strong{display:block;font-size:17px;color:#0756a3}.tracking-current small{display:block;margin-top:5px;color:#71869a;font-size:11px}.tracking-code{margin-top:12px;padding:15px;border:1px dashed #83b7e2;border-radius:12px;background:#f5faff;text-align:center}.tracking-code span,.tracking-code small{display:block;color:#60788e;font-size:11px}.tracking-code b{display:block;margin:7px 0;font-size:30px;letter-spacing:7px;color:#0756a3}.tracking-code small{line-height:1.5}.track-help,.package-code{font-size:12px;color:#60788e;line-height:1.5}.timeline-section{margin-top:20px}.timeline-section h3{margin:0 0 14px;font-size:15px;color:#183b5c}.timeline{list-style:none;margin:0;padding:0 0 0 5px}.timeline-item{position:relative;display:flex;gap:12px;padding:0 0 17px 0}.timeline-item:not(:last-child):before{content:"";position:absolute;left:5px;top:13px;bottom:-2px;width:2px;background:#dce7f0}.timeline-dot{position:relative;z-index:1;flex:0 0 12px;width:12px;height:12px;margin-top:3px;border-radius:50%;background:#b8c7d5;border:2px solid #fff;box-shadow:0 0 0 1px #b8c7d5}.timeline-completed .timeline-dot{background:#16845b;box-shadow:0 0 0 1px #16845b}.timeline-current .timeline-dot{background:#0874c5;box-shadow:0 0 0 3px #d9edff}.timeline-delayed .timeline-dot{background:#d97706;box-shadow:0 0 0 1px #d97706}.timeline-content{min-width:0;flex:1}.timeline-heading{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.timeline-heading strong{font-size:12px;color:#29445d}.timeline-heading span{flex:0 0 auto;font-size:10px;font-weight:700;color:#71869a}.timeline-completed .timeline-heading span{color:#16845b}.timeline-current .timeline-heading span{color:#0874c5}.timeline-delayed .timeline-heading span{color:#b45309}.timeline-content small{display:block;margin-top:4px;color:#8797a6;font-size:10px}.timeline-content p{margin:5px 0 0;color:#667d91;font-size:11px;line-height:1.5}.delay-note{margin-top:12px;padding:12px;border:1px solid #f4d6a5;border-radius:10px;background:#fff9ed}.delay-note strong{font-size:12px;color:#9a5b06}.delay-note p,.delay-note small{display:block;margin:5px 0 0;color:#805d2a;font-size:11px;line-height:1.5}.timeline-empty{color:#71869a;font-size:12px}
+
+.location-picker{padding:13px;border:1px solid #d9e5ef;border-radius:12px;background:#f8fbfe}.location-picker>strong{font-size:13px;color:#304a63}.location-picker p{font-size:11px;color:#6d8295;line-height:1.5;margin:5px 0 10px}.location-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.location-actions .secondary{width:auto;padding:10px 12px;font-size:12px}.location-actions .link-button{padding:8px;color:#8b3d3d}.location-picker>small{display:block;margin-top:7px;color:#71869a;font-size:11px}.location-map{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#0756a3}
+
+.area-results{position:relative;z-index:5;max-height:260px;overflow:auto;margin-top:5px;border:1px solid #cbd9e5;border-radius:10px;background:#fff;box-shadow:0 12px 24px rgba(17,45,72,.12)}.area-option{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:0;border-bottom:1px solid #edf1f5;border-radius:0;background:#fff;text-align:left;cursor:pointer}.area-option:last-child{border-bottom:0}.area-option:hover,.area-option:focus{background:#f2f8fd;outline:none}.area-option-main{min-width:0;display:flex;flex-direction:column;gap:3px}.area-option-main strong{font-size:12px;color:#24415b}.area-option-main small{font-size:10px;color:#7a8d9d}.area-option-cost{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.area-option-cost b{font-size:9px;letter-spacing:.04em}.area-option-cost small{font-size:10px;color:#526a7d}.area-gratis b{color:#16845b}.area-subsidi b{color:#b7791f}.area-berbayar b{color:#0756a3}.area-empty{padding:12px;color:#71869a;font-size:11px}
+
+.hero{position:relative;min-height:185px;padding-right:190px}.hero-mascot{position:absolute;right:18px;bottom:8px;width:155px;height:155px;object-fit:contain}.hero h1 em{font-style:normal}@media(max-width:520px){.hero{padding-right:22px;padding-bottom:125px}.hero-mascot{width:115px;height:115px;right:14px;bottom:5px}}.patient-identity{font-size:12px;color:#526b82;margin:0 0 10px}
+
+/* FIX_11: Patient PWA registration follows the Dashboard Farmasi form system. */
+.patient-registration-form{display:block;gap:0}
+.patient-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.patient-field{display:grid;gap:7px;min-width:0;color:#173b5a;font-size:13px;font-weight:750}
+.patient-field input,.patient-field textarea{width:100%;min-width:0;border:1px solid #cbdce8;border-radius:12px;background:#fff;color:#17344f;padding:12px 14px;font:inherit;font-size:14px;outline:none;transition:border-color .18s,box-shadow .18s}
+.patient-field input{height:48px}
+.patient-field textarea{min-height:96px;resize:vertical;line-height:1.5}
+.patient-field input:focus,.patient-field textarea:focus{border-color:#1674c5;box-shadow:0 0 0 3px #1674c51a}
+.patient-field>small{color:#71869a;font-size:11px;font-weight:400;line-height:1.5}
+.patient-area-field{position:relative;z-index:8}
+.patient-area-field>label{display:block;margin:0;color:#173b5a;font-size:13px;font-weight:750}
+.patient-area-control{position:relative;display:flex;align-items:center}
+.patient-area-control>svg{position:absolute;left:14px;width:18px;height:18px;color:#7d929f;pointer-events:none}
+.patient-area-control input{padding-left:43px;padding-right:48px}
+.patient-area-control>button{position:absolute;right:6px;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:9px;background:transparent;color:#6d8492;cursor:pointer}
+.patient-area-control>button:hover{background:#edf5f7;color:#075ca8}
+.patient-area-control>button svg{width:18px;height:18px}
+.area-results{position:absolute;z-index:40;top:calc(100% + 5px);left:0;right:0;max-height:330px;overflow-y:auto;margin:0;padding:7px;border:1px solid #cbdfe6;border-radius:14px;background:#fff;box-shadow:0 18px 45px rgba(8,48,77,.18)}
+.area-option{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:0;border-bottom:1px solid #edf1f5;border-radius:9px;background:#fff;color:#18324d;text-align:left;cursor:pointer}
+.area-option:last-child{border-bottom:0}
+.area-option:hover,.area-option:focus{background:#edf7fa;outline:none}
+.area-option-main{display:flex;min-width:0;flex-direction:column;gap:3px}
+.area-option-main strong{color:#073d78;font-size:13px}
+.area-option-main small{color:#687e8e;font-size:10px}
+.area-option-cost{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;gap:3px}
+.area-option-cost b{font-size:9px;letter-spacing:.04em}
+.area-option-cost small{color:#526a7d;font-size:10px}
+.area-gratis b{color:#16845b}
+.area-subsidi b{color:#b7791f}
+.area-berbayar b{color:#0756a3}
+.area-empty{padding:14px;color:#71869a;font-size:12px;line-height:1.5}
+.patient-fee-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;margin-top:20px;padding:17px 18px;border:1px solid #cbe8dc;border-radius:15px;background:linear-gradient(135deg,#effbf6,#fff)}
+.patient-fee-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#e5f6ee;color:#08885b}
+.patient-fee-icon svg{width:25px;height:25px}
+.patient-fee-card small,.patient-fee-card strong{display:block}
+.patient-fee-card small{color:#628073;font-size:11px;font-weight:850;letter-spacing:.08em}
+.patient-fee-card strong{margin-top:3px;color:#075f45;font-size:16px;line-height:1.45}
+.patient-fee-card p{margin:4px 0 0;color:#557467;font-size:12px;line-height:1.5}
+.patient-fee-card--paid{border-color:#f0d5ae;background:linear-gradient(135deg,#fff8ed,#fff)}
+.patient-fee-card--paid .patient-fee-icon{background:#fff0dd;color:#a9600d}
+.patient-fee-card--paid strong{color:#a9600d}
+.patient-form-footer{display:flex;align-items:center;gap:18px;margin-top:23px;padding-top:20px;border-top:1px solid #e6eef0}
+.patient-form-footer .notice{flex:1;min-width:0}
+.patient-form-footer .primary{flex:0 0 auto;min-width:180px;min-height:48px}
+.patient-identity{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:11px 14px;border:1px solid #d5e5f2;border-radius:11px;background:#fff;color:#526b82;font-size:13px;line-height:1.5}
+.patient-identity b{color:#073d78;font-size:15px;font-weight:800}
+@media(max-width:680px){.patient-form-grid{grid-template-columns:1fr;gap:15px}.patient-form-footer{align-items:stretch;flex-direction:column}.patient-form-footer .primary{width:100%}.patient-fee-card{padding:15px}}
+@media(max-width:520px){.patient-form-grid{gap:14px}.patient-form-footer{gap:14px}.patient-area-field .area-results{max-height:300px}.patient-identity{align-items:flex-start;padding:12px 13px}}
+
+.tracking-current { margin-bottom: 12px; }
+.tracking-current strong { font-size: 19px; line-height: 1.4; }
+.tracking-current small, .timeline-content small { font-size: 13px; color: #496079; }
+.timeline-heading strong { font-size: 15px; line-height: 1.45; }
+.timeline-heading span, .timeline-content p { font-size: 13px; }
+.timeline-content p { line-height: 1.5; }
+@media (max-width: 520px) {
+  .hero { min-height: 0; padding: 16px 88px 16px 16px; }
+  .hero h1 { font-size: clamp(21px, 6vw, 29px); }
+  .hero-mascot { width: 74px; height: 78px; right: 8px; bottom: 12px; }
+  .timeline-heading { flex-wrap: wrap; gap: 2px 10px; }
+}
