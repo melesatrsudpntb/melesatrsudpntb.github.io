@@ -1,4 +1,4 @@
-const CACHE = "melesat-as-shell-final-2.0.0-rc6.2";
+const CACHE = "melesat-as-shell-pilot-2.1-rc1";
 const STAFF_CACHE_PREFIX = "melesat-as-shell-";
 const SHELL = ["./", "./manifest.webmanifest", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/logo-rsud-ntb.webp", "./assets/maskot-melesat.png"];
 

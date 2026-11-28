@@ -121,6 +121,7 @@
   async function submissionKey(payload) {
     const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(payload)));
     const signature = Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+    if (pendingAttempt && pendingAttempt.signature !== signature) throw new Error("Pendaftaran sebelumnya belum terkonfirmasi. Gunakan isian yang sama untuk memulihkan kode; hubungi Farmasi jika perlu koreksi.");
     if (pendingAttempt?.signature !== signature) {
       pendingAttempt = { signature, id: crypto.randomUUID() };
       try { sessionStorage.setItem(attemptKey, JSON.stringify(pendingAttempt)); } catch {}
@@ -215,6 +216,7 @@
   $('#registration-form').addEventListener('submit', async event => {
     event.preventDefault();
     const button = $('#submit');
+    if (button.disabled) return;
     button.disabled = true;
     button.textContent = 'Mengirim pendaftaran…';
     try {
@@ -240,6 +242,7 @@
       $('#area-key').value = '';
       updateArea();
     } catch (error) {
+      if (['INVALID_INPUT','INVALID_AREA','AREA_NOT_ACTIVE','BAD_REQUEST','FEE_CHANGED','ORIGIN_NOT_ALLOWED'].includes(error?.code)) { pendingAttempt = null; try { sessionStorage.removeItem(attemptKey); } catch {} }
       toast(error instanceof TypeError ? 'Koneksi terputus. Kirim lagi dengan isian yang sama untuk mendapatkan kode pendaftaran.' : error.message || 'Pendaftaran gagal dikirim.');
     } finally {
       button.disabled = false;

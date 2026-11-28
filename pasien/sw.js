@@ -1,4 +1,4 @@
-const CACHE = 'melesat-as-pasien-final-2.0.0-rc6.2';
+const CACHE = 'melesat-as-pasien-pilot-2.1-rc1';
 const PATIENT_CACHE_PREFIX = 'melesat-as-pasien-';
 const SHELL = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', '../assets/icon-192.png', '../assets/icon-512.png'];
 
