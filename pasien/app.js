@@ -173,12 +173,14 @@
     activeTrackingValue = String(value || '').trim();
     if (trackingTimer) clearInterval(trackingTimer);
     if (!activeTrackingValue) return;
+    let nextAllowed=0, failures=0;
     trackingTimer = setInterval(async () => {
+      if(Date.now()<nextAllowed)return;
       if (document.visibilityState !== 'visible' || trackingBusy || !activeTrackingValue || $('#track').classList.contains('hidden') || $('#submit').disabled) return;
       trackingBusy = true;
       try {
-        const result=await track(activeTrackingValue);if(["REJECTED","TERKIRIM","OBAT DITERIMA"].includes(String(result.status||""))){clearInterval(trackingTimer);trackingTimer=0;}
-      } catch(error) {if(error?.code==='EXPIRED'){clearInterval(trackingTimer);trackingTimer=0;}}
+        const result=await track(activeTrackingValue);failures=0;nextAllowed=0;if(["REJECTED","TERKIRIM","OBAT DITERIMA","AMBIL MANDIRI","LAYANAN DITUTUP"].includes(String(result.status||""))){clearInterval(trackingTimer);trackingTimer=0;}
+      } catch(error) {if(error?.code==='EXPIRED'){clearInterval(trackingTimer);trackingTimer=0;}else{failures++;nextAllowed=Date.now()+Math.min(60000,8000*2**Math.min(failures,3));}}
       finally { trackingBusy = false; }
     }, 8000);
   }
