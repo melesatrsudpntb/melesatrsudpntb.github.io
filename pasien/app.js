@@ -117,13 +117,32 @@
   // Persist only an opaque attempt key and a digest in this tab across reloads.
   const attemptKey = 'melesat.pending-submission.v1';
   let pendingAttempt;
+  let cooldownUntil=0, cooldownTimer=0, registrationBusy=false;
+  const formNode=$('#registration-form'), submitButton=$('#submit');
   try { pendingAttempt = JSON.parse(sessionStorage.getItem(attemptKey) || 'null'); } catch {}
+  const ownership = typeof BroadcastChannel === 'function' ? new BroadcastChannel('melesat-patient-attempt-owner-v4') : null;
+  const documentId=crypto.randomUUID();
+  let ownsAttempt=false, ownershipReady=Promise.resolve(), ownershipMarker='', clonedSignature='';
+  async function markerFor(id){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('melesat-tab:'+id));return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');}
+  function clearAttempt(){pendingAttempt=null;ownsAttempt=false;try{sessionStorage.removeItem(attemptKey);}catch{}}
+  if(ownership){
+    ownership.onmessage=({data:m})=>{
+      if(!m||m.sender===documentId||!pendingAttempt||!ownershipMarker||m.marker!==ownershipMarker)return;
+      if(m.type==='probe'&&ownsAttempt)ownership.postMessage({type:'owned',marker:m.marker,sender:documentId,target:m.sender});
+      if(m.type==='owned'&&m.target===documentId&&!ownsAttempt){clonedSignature=pendingAttempt.signature;clearAttempt();}
+    };
+    if(pendingAttempt?.id){ownershipReady=markerFor(pendingAttempt.id).then(marker=>new Promise(resolve=>{
+      ownershipMarker=marker;ownership.postMessage({type:'probe',marker,sender:documentId});
+      setTimeout(()=>{ownsAttempt=Boolean(pendingAttempt);resolve();},250);
+    }));}
+  }else ownsAttempt=Boolean(pendingAttempt);
   async function submissionKey(payload) {
     const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(payload)));
     const signature = Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+    if(clonedSignature&&clonedSignature===signature)throw new Error('Pendaftaran ini sedang diperiksa di tab asal. Gunakan tab tersebut.');
     if (pendingAttempt && pendingAttempt.signature !== signature) throw new Error("Pendaftaran sebelumnya belum terkonfirmasi. Gunakan isian yang sama untuk memulihkan kode; hubungi Farmasi jika perlu koreksi.");
     if (pendingAttempt?.signature !== signature) {
-      pendingAttempt = { signature, id: crypto.randomUUID() };
+      pendingAttempt = { signature, id: crypto.randomUUID() }; ownsAttempt=true; ownershipMarker=await markerFor(pendingAttempt.id);
       try { sessionStorage.setItem(attemptKey, JSON.stringify(pendingAttempt)); } catch {}
     }
     return pendingAttempt.id;
@@ -217,9 +236,7 @@
 
   function finishRegistration(result) {
     if(!/^\d{6}$/.test(result.trackingCode || '')) throw new Error('Kode pendaftaran belum terkonfirmasi.');
-      pendingAttempt = null;
-      $('#recover-pending').classList.add('hidden');
-      try { sessionStorage.removeItem(attemptKey); } catch {}
+      clearAttempt();
 
 
 
@@ -235,40 +252,56 @@
       $('#area-key').value = '';
       updateArea();
   }
-  async function recoverPendingRegistration() {
-    if(!pendingAttempt?.id) return;
-    $("#recover-pending").disabled=true;
-    const button=$('#submit');button.disabled=true;button.textContent='Memeriksa pendaftaran sebelumnya…';
-    try {const receipt=await call('patientSubmissionReceipt',{requestId:pendingAttempt.id});if(receipt.status==='COMMITTED'&&receipt.result)finishRegistration(receipt.result);else toast('Hasil sebelumnya belum pasti. Gunakan isian yang sama untuk memeriksa kembali.');}
-    catch {toast('Belum dapat memeriksa pendaftaran sebelumnya. Jangan membuat percobaan baru.');}
-    finally {button.disabled=false;button.textContent=pendingAttempt?'Periksa / kirim percobaan yang sama':'Kirim pendaftaran';$('#recover-pending').disabled=false;$('#recover-pending').classList.toggle('hidden',!pendingAttempt);}
+  function renderSubmitState(){
+    const seconds=Math.max(0,Math.ceil((cooldownUntil-Date.now())/1000));
+    if(registrationBusy)return;
+    submitButton.disabled=seconds>0;
+    submitButton.type=pendingAttempt?'button':'submit';
+    submitButton.textContent=seconds?`Kirim pendaftaran (${seconds} dtk)`:pendingAttempt?'Periksa Status Pendaftaran':'Kirim pendaftaran';
+    $('#registration-status').textContent=seconds?'Nomor HP baru saja digunakan. Isian tetap tersimpan di formulir. Tunggu sebelum mengirim kembali.':pendingAttempt?'Hasil pengiriman belum pasti. Periksa status; jika belum ditemukan, isian yang sama dapat dikirim kembali dengan identitas percobaan yang sama.':'';
+    if(!seconds&&cooldownTimer){clearInterval(cooldownTimer);cooldownTimer=0;}
   }
-  $('#recover-pending').classList.toggle('hidden',!pendingAttempt);$('#recover-pending').addEventListener('click',recoverPendingRegistration);
-  void recoverPendingRegistration();
-
-  $('#registration-form').addEventListener('submit', async event => {
-    event.preventDefault();
-    const button = $('#submit');
-    if (button.disabled) return;
-    button.disabled = true;
-    button.textContent = 'Mengirim pendaftaran…';
-    const hadPending=Boolean(pendingAttempt);
-    try {
-      const payload = Object.fromEntries(new FormData(event.currentTarget).entries());
-      delete payload.latitude; delete payload.longitude; delete payload.landmark; delete payload.recipient;
-      if (!payload.areaKey) throw new Error('Pilih desa/kelurahan yang sesuai dari hasil pencarian.');
-      const id=await submissionKey(payload); const slow=setTimeout(()=>{button.textContent='Memastikan pendaftaran diterima…';},3500); let result; try{result=await call('submitPatientRegistration',{payload,requestId:id});}finally{clearTimeout(slow);}
-      if (!/^\d{6}$/.test(result.trackingCode || '')) throw new Error('Hasil belum diterima. Kirim lagi dengan isian yang sama.');
+  function formPayload(){const payload=Object.fromEntries(new FormData(formNode).entries());delete payload.latitude;delete payload.longitude;delete payload.landmark;delete payload.recipient;return payload;}
+  function handleRegistrationError(error){
+    const code=String(error?.code||'');
+    if(['RATE_LIMIT','RATE_LIMITED'].includes(code)){
+      clearAttempt();
+      const seconds=Math.min(60,Math.max(1,Number(error?.data?.retryAfterSeconds)||60));
+      cooldownUntil=Date.now()+seconds*1000;
+      if(cooldownTimer)clearInterval(cooldownTimer);
+      cooldownTimer=setInterval(renderSubmitState,250);
+      toast('Nomor HP baru saja digunakan. Silakan tunggu sebelum mendaftarkan pasien berikutnya.');
+    }else if(['INVALID_INPUT','INVALID_AREA','AREA_NOT_ACTIVE','BAD_REQUEST','FEE_CHANGED','ORIGIN_NOT_ALLOWED','INVALID_PHONE','SERVICE_AREA_NOT_FOUND','AREA_INACTIVE','SERVICE_AREA_INACTIVE','VALIDATION_REQUIRED','BAD_KEY'].includes(code)){
+      // Explicit response before row creation; nothing to reconcile for this ID.
+      clearAttempt();toast(error.message||'Periksa kembali isian.');
+    }else toast(pendingAttempt?'Hasil belum pasti. Periksa status pendaftaran; jangan membuat pendaftaran baru.':error.message||'Pendaftaran belum dapat dikirim.');
+  }
+  async function submitOrRecover(recover=false){
+    if(registrationBusy||Date.now()<cooldownUntil)return;
+    registrationBusy=true;submitButton.disabled=true;
+    await ownershipReady;
+    submitButton.textContent=recover?'Memeriksa pendaftaran…':'Mengirim pendaftaran…';
+    try{
+      if(recover&&pendingAttempt){
+        const receipt=await call('patientSubmissionReceipt',{requestId:pendingAttempt.id});
+        if(receipt.status==='COMMITTED'&&receipt.result){finishRegistration(receipt.result);return;}
+        // An unknown receipt is not failure. Replay only the identical submission, never a new UUID.
+        if(!formNode.reportValidity()||!$('#area-key').value){toast('Hasil belum ditemukan. Isi kembali data yang sama untuk memeriksa pengiriman.');return;}
+      }
+      if(!formNode.reportValidity())return;
+      const payload=formPayload();
+      if(!payload.areaKey)throw new Error('Pilih desa/kelurahan dari hasil pencarian.');
+      const id=await submissionKey(payload);
+      const slow=setTimeout(()=>{submitButton.textContent='Memastikan pendaftaran diterima…';},3500);
+      let result;try{result=await call('submitPatientRegistration',{payload,requestId:id});}finally{clearTimeout(slow);}
       finishRegistration(result);
-    } catch (error) {
-      if (!hadPending && ['INVALID_INPUT','INVALID_AREA','AREA_NOT_ACTIVE','BAD_REQUEST','FEE_CHANGED','ORIGIN_NOT_ALLOWED','INVALID_PHONE','SERVICE_AREA_NOT_FOUND','AREA_INACTIVE'].includes(error?.code)) { pendingAttempt = null; try { sessionStorage.removeItem(attemptKey); } catch {} }
-      toast(error instanceof TypeError ? 'Koneksi terputus. Kirim lagi dengan isian yang sama untuk mendapatkan kode pendaftaran.' : error.message || 'Pendaftaran gagal dikirim.');
-    } finally {
-      button.disabled = false;
-      button.textContent = pendingAttempt ? 'Periksa / kirim percobaan yang sama' : 'Kirim pendaftaran';
-      $('#recover-pending').classList.toggle('hidden',!pendingAttempt);
-    }
-  });
+    }catch(error){handleRegistrationError(error);}
+    finally{registrationBusy=false;renderSubmitState();}
+  }
+  formNode.addEventListener('submit',event=>{event.preventDefault();void submitOrRecover(Boolean(pendingAttempt));});
+  submitButton.addEventListener('click',()=>{if(submitButton.type==='button')void submitOrRecover(true);});
+  // Never auto-reveal an inherited sessionStorage receipt in a duplicated tab.
+  void ownershipReady.then(renderSubmitState);
 
   $('#track-form').addEventListener('submit', async event => {
     event.preventDefault();
